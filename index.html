@@ -3,45 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Boletim de risco climático · Rio</title>
+<title>Boletim de risco climático · Estado do Rio de Janeiro</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--tx:#14213d;--mut:#5b6785;--bd:#d9deea}
-@media (prefers-color-scheme:dark){:root{--bg:#0a0f24;--card:#141b38;--tx:#eef1fa;--mut:#9aa6c9;--bd:#2a3460}}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px;overflow-x:auto}
-h1{font-size:1.4rem;margin:8px 0}h2{font-size:1.05rem;margin:0 0 10px}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:6px 8px;text-align:right;border-top:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}
-th{color:var(--mut);font-weight:600;border-top:0}
-.mut{color:var(--mut);font-size:.85rem}a{color:inherit}
-li{margin:6px 0}
+:root{--bg:#fff;--tx:#1d2733;--mut:#5b6b7c;--bd:#d9e0e7;--card:#f8fafb;--g:#2e9e5b;--y:#c99a00;--o:#e8710a;--r:#d33a3a}
+@media (prefers-color-scheme:dark){:root{--bg:#10151b;--tx:#e8ecf0;--mut:#9aa8b6;--bd:#2b3643;--card:#171e26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+h2{font-size:1.25rem;margin:32px 0 6px}
+p{margin:6px 0}.mut{color:var(--mut)}.sm{font-size:.85rem}
+.aviso{border-left:4px solid var(--o);background:var(--card);padding:10px 14px;margin:16px 0;border-radius:0 6px 6px 0}
+.hoje{display:grid;grid-template-columns:1fr 2fr;gap:16px;border:1px solid var(--bd);border-radius:12px;padding:20px;background:var(--card);margin:16px 0}
+.nv{font-size:1.9rem;font-weight:700}
+.V0{color:var(--g)}.V1{color:var(--y)}.V2{color:var(--o)}.V3{color:var(--r)}
+.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{color:var(--mut);font-weight:600}tr:last-child td{border-bottom:0}
+td.g{font-weight:800}td.nl{font-weight:700}
+select,textarea,button{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+textarea{width:100%;min-height:80px}
+button{background:var(--tx);color:var(--bg);border:0;font-weight:600;cursor:pointer;margin-top:10px}
+label{display:block;font-weight:600;margin-top:12px}
+.fontes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
+.fontes div{border:1px solid var(--bd);border-radius:10px;padding:12px;background:var(--card)}
+.fontes b{display:block}
+.hist{list-style:none;padding:0;margin:10px 0}
+.hist li{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--card)}
+.acoes{border:1px solid var(--bd);border-radius:12px;padding:6px 18px 12px;background:var(--card)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.fm label{font-weight:400;font-size:.85rem;margin:0}
+hr{border:0;border-top:1px solid var(--bd);margin:28px 0 0}
+@media(max-width:560px){.hoje{grid-template-columns:1fr}h1{font-size:1.6rem}}
 </style>
 </head>
-<body><main>
-<h1>Boletim de risco climático · Rio de Janeiro</h1>
-<p class="mut" id="upd">Carregando…</p>
+<body>
+<main>
+<h1 id="tit">Boletim de risco climático · Rio de Janeiro</h1>
+<p class="mut">Previsão automática para 7 dias, sugestão de nível de risco e registro diário das decisões.</p>
+<label for="mun">Município</label>
+<select id="mun"></select>
+<div class="aviso" id="aviso" hidden>Não foi possível carregar a previsão ao vivo da Open-Meteo. Exibindo dados de exemplo; no GitHub Pages a página busca os dados reais.</div>
 
-<div class="card"><h2>Previsão automática (Open-Meteo)</h2>
-<table><thead><tr><th>Dia</th><th>Máx. °C</th><th>Sensação °C</th><th>Chuva mm</th><th>Prob. %</th><th>Rajada km/h</th></tr></thead>
-<tbody id="tb"></tbody></table></div>
+<div class="hoje">
+ <div><span class="mut">Hoje, sugestão</span><div class="nv" id="hojeN">–</div></div>
+ <div><b id="gat">Gatilho: –</b><p id="max"></p><p class="mut sm" id="fonte"></p></div>
+</div>
 
-<div class="card"><h2>Fontes de consulta manual</h2>
-<ul id="links"></ul>
-<p class="mut">Cole abaixo, no arquivo index.html, o endereço de cada painel (variável LINKS).</p></div>
+<hr>
+<h2>Previsão automática (Open-Meteo)</h2>
+<p class="mut">O nível sugerido de cada dia é o mais alto entre calor (sensação térmica), chuva e rajada de vento. Células em negrito foram o gatilho.</p>
+<div class="tw"><table><thead><tr><th>Dia</th><th>Máx. °C</th><th>Sensação °C</th><th>Chuva mm</th><th>Prob. %</th><th>Rajada km/h</th><th>Alerta oficial</th><th>Nível sugerido</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="mut sm" id="lim"></p>
+
+<h2>Alertas oficiais (INMET e Defesa Civil)</h2>
+<p class="mut">Incorporados automaticamente. Um aviso oficial eleva o nível sugerido: perigo potencial vira amarelo; perigo e grande perigo viram laranja. O vermelho continua sendo decisão da equipe.</p>
+<ul class="hist" id="alert"></ul>
+<p class="mut sm" id="alStatus"></p>
+
+<h2>Fontes de consulta manual</h2>
+<p class="mut">Confira todo dia útil e registre data, hora, indicador e valor. Responsável: [confirmar].</p>
+<div class="fontes" id="fontes"></div>
+
+<h2>Classificação do dia</h2>
+<p class="mut">Cruze a previsão com as fontes manuais e registre o nível oficial com justificativa escrita. O histórico fica salvo neste navegador.</p>
+<label>Nível indicado em cada fonte consultada (opcional)</label>
+<div class="fm" id="fm"></div>
+<label for="niv">Nível</label>
+<select id="niv"></select>
+<label for="jus">Justificativa</label>
+<textarea id="jus" placeholder="Quais indicadores e alertas sustentam este nível?"></textarea>
+<button id="reg" type="button">Registrar classificação</button>
+<ul class="hist" id="hist"></ul>
+
+<h2 id="acT">Ações do nível</h2>
+<div class="acoes"><p id="acD"></p><ul id="acL"></ul></div>
+<p class="mut sm">Ao final de cada ciclo, registrar: nível e data de acionamento; ações feitas e não feitas, com justificativa; alcance (pessoas e canal); lacunas, como pessoas isoladas que não foram alcançadas.</p>
+<p class="mut sm">Ações por nível são exemplos a validar. A sugestão automática não substitui a classificação feita pela equipe. Os avisos oficiais vêm do INMET; Monitora RJ, Painel Nacional, CIEVS, VigiAR e GeoRisk ainda são consultados manualmente.</p>
 </main>
 <script>
-const LINKS=[
- ["Painel de excesso de calor do Estado do RJ (Monitora RJ / cisshiny)",""],
- ["Painel Nacional de Excesso de Calor (Ministério da Saúde)","https://clima.saude.gov.br/rj?data=2026-10-28&modo=ehf"],
- ["CIEVS",""],["VigiAR",""],["GeoRisk",""]];
-document.getElementById("links").innerHTML=LINKS.map(l=>`<li>${l[1]?`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`:l[0]}</li>`).join("");
-const f=n=>n==null?"—":Math.round(n*10)/10;
-fetch("data/dados.json?"+Date.now()).then(r=>r.json()).then(d=>{
- document.getElementById("upd").textContent="Atualizado em "+d.atualizado_em+" (horário de Brasília)";
- document.getElementById("tb").innerHTML=d.dias.map(x=>{
-  const [a,m,dd]=x.data.split("-");
-  return `<tr><td>${dd}/${m}</td><td>${f(x.temp_max)}</td><td>${f(x.sensacao_max)}</td><td>${f(x.chuva_mm)}</td><td>${f(x.chuva_prob)}</td><td>${f(x.rajada_kmh)}</td></tr>`}).join("");
-}).catch(()=>{document.getElementById("upd").textContent="Não foi possível carregar os dados."});
+// ---- CONFIGURAÇÃO (ajuste aqui) ----
+const LIMITES={calor:[33,36,40],chuva:[30,50,80],vento:[50,70,90]}; // amarelo / laranja / vermelho (a validar)
+const LINKS=[ // preencha "url" com https://...
+ {nome:"Painel de excesso de calor do RJ (cisshiny)",desc:"Temperaturas e episódios de calor extremo na capital e no estado.",url:""},
+ {nome:"Painel Nacional de Excesso de Calor",desc:"Ministério da Saúde: índice por município.",url:""},
+ {nome:"CIEVS",desc:"Sinais de agravos relacionados a eventos climáticos.",url:""},
+ {nome:"VigiAR",desc:"Vigilância em Saúde Ambiental: risco de calor.",url:""},
+ {nome:"GeoRisk",desc:"Áreas de risco já avaliadas pelo Setor de Segurança Humana.",url:""},
+ {nome:"INMET e Defesa Civil",desc:"Avisos oficiais de chuva, vento e calor. Incorporados automaticamente quando a automação está ativa.",url:"https://alertas2.inmet.gov.br/"}
+];
+const NOMES=["Verde","Amarelo","Laranja","Vermelho"];
+const ACOES=[
+ ["Indicadores dentro da normalidade.",["Manter o monitoramento diário das fontes.","Manter estoque de kits e contatos das redes atualizados."]],
+ ["Tendência de piora ou alerta de órgão oficial.",["Reforçar o monitoramento e confirmar contatos da rede.","Conferir estoque de kits e orientar as equipes de campo."]],
+ ["Alerta oficial de calor, chuva ou vento extremo para a cidade. Distribuição antecipada de kits e ativação das redes solidárias.",["Distribuir kits com antecedência.","Ativar redes solidárias, UPA, pontos de apoio e parceiros como a Comlurb.","Divulgar abrigos e pontos de apoio; abrir o canal de alerta."]],
+ ["Evento extremo em curso ou confirmado.",["Ativar todas as redes e o plano de contingência.","Busca ativa e encaminhamento para abrigos e pontos de apoio.","Manter o canal de alerta aberto e registrar as ocorrências."]]
+];
+const EX={tmax:[34,35,37,39,36,31,30],ap:[37,38,41,43,39,33,31],chuva:[0,2,5,0,35,55,10],prob:[5,20,30,10,80,90,50],rajada:[30,35,40,38,55,72,45]};
+const MUN=`Angra dos Reis,-23.01,-44.32;Aperibé,-21.62,-42.10;Araruama,-22.87,-42.34;Areal,-22.23,-43.11;Armação dos Búzios,-22.75,-41.88;Arraial do Cabo,-22.97,-42.03;Barra do Piraí,-22.47,-43.83;Barra Mansa,-22.54,-44.17;Belford Roxo,-22.76,-43.40;Bom Jardim,-22.15,-42.42;Bom Jesus do Itabapoana,-21.13,-41.68;Cabo Frio,-22.88,-42.02;Cachoeiras de Macacu,-22.46,-42.65;Cambuci,-21.57,-41.92;Campos dos Goytacazes,-21.75,-41.32;Cantagalo,-21.98,-42.37;Carapebus,-22.18,-41.66;Cardoso Moreira,-21.49,-41.62;Carmo,-21.93,-42.60;Casimiro de Abreu,-22.48,-42.20;Comendador Levy Gasparian,-22.04,-43.21;Conceição de Macabu,-22.08,-41.87;Cordeiro,-22.03,-42.36;Duas Barras,-22.05,-42.52;Duque de Caxias,-22.79,-43.31;Engenheiro Paulo de Frontin,-22.55,-43.68;Guapimirim,-22.54,-42.99;Iguaba Grande,-22.84,-42.21;Itaboraí,-22.75,-42.86;Itaguaí,-22.85,-43.78;Italva,-21.42,-41.70;Itaocara,-21.67,-42.08;Itaperuna,-21.20,-41.89;Itatiaia,-22.50,-44.56;Japeri,-22.64,-43.65;Laje do Muriaé,-21.21,-42.13;Macaé,-22.37,-41.79;Macuco,-21.98,-42.25;Magé,-22.65,-43.04;Mangaratiba,-22.96,-44.04;Maricá,-22.92,-42.82;Mendes,-22.53,-43.73;Mesquita,-22.80,-43.43;Miguel Pereira,-22.46,-43.47;Miracema,-21.41,-42.20;Natividade,-21.04,-41.97;Nilópolis,-22.81,-43.41;Niterói,-22.88,-43.10;Nova Friburgo,-22.28,-42.53;Nova Iguaçu,-22.76,-43.45;Paracambi,-22.61,-43.71;Paraíba do Sul,-22.16,-43.29;Paraty,-23.22,-44.71;Paty do Alferes,-22.43,-43.43;Petrópolis,-22.51,-43.18;Pinheiral,-22.51,-43.91;Piraí,-22.63,-43.90;Porciúncula,-20.96,-42.04;Porto Real,-22.42,-44.29;Quatis,-22.41,-44.26;Queimados,-22.72,-43.55;Quissamã,-22.11,-41.47;Resende,-22.47,-44.45;Rio Bonito,-22.71,-42.61;Rio Claro,-22.72,-44.14;Rio das Flores,-22.17,-43.58;Rio das Ostras,-22.53,-41.94;Rio de Janeiro,-22.91,-43.17;Santa Maria Madalena,-21.95,-42.00;Santo Antônio de Pádua,-21.54,-42.18;São Fidélis,-21.64,-41.75;São Francisco de Itabapoana,-21.47,-41.11;São Gonçalo,-22.83,-43.06;São João da Barra,-21.64,-41.05;São João de Meriti,-22.80,-43.37;São José de Ubá,-21.36,-41.95;São José do Vale do Rio Preto,-22.15,-42.93;São Pedro da Aldeia,-22.84,-42.10;São Sebastião do Alto,-21.96,-42.13;Sapucaia,-21.99,-42.91;Saquarema,-22.92,-42.51;Seropédica,-22.74,-43.71;Silva Jardim,-22.65,-42.39;Sumidouro,-22.05,-42.68;Tanguá,-22.73,-42.72;Teresópolis,-22.41,-42.97;Trajano de Moraes,-22.06,-42.06;Três Rios,-22.12,-43.21;Valença,-22.25,-43.71;Varre-Sai,-20.93,-41.87;Vassouras,-22.40,-43.66;Volta Redonda,-22.52,-44.10`
+ .split(";").map(s=>{const p=s.split(",");return{nome:p[0],lat:+p[1],lon:+p[2]}});
+
+// ---- LÓGICA ----
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nl=(v,l)=>l.filter(x=>v>=x).length;
+const DS=["dom","seg","ter","qua","qui","sex","sáb"];
+let dias=[],hist=[],ALERTAS=null;
+const SEV={amarelo:1,laranja:2,vermelho:2},SEVC={amarelo:1,laranja:2,vermelho:3}; // vermelho oficial vira laranja; vermelho é decisão da equipe
+const FONTES_MAN=["Monitora RJ (excesso de calor)","Painel Nacional de Excesso de Calor","CIEVS","VigiAR","GeoRisk"];
+try{hist=JSON.parse(localStorage.getItem("yafa-boletim")||"[]")}catch(e){hist=[]}
+
+function calc(d){
+ const c=nl(d.ap,LIMITES.calor),r=nl(d.chuva,LIMITES.chuva),v=nl(d.rajada,LIMITES.vento);
+ const al=alertasDoDia(d.data),a=al.reduce((m,x)=>Math.max(m,SEV[x.sev]||0),0),n=Math.max(c,r,v,a);
+ return{...d,al,n,gc:n>0&&c===n,gr:n>0&&r===n,gv:n>0&&v===n,ga:n>0&&a===n};
+}
+function rotulo(s){const[y,m,d]=s.split("-").map(Number);return DS[new Date(y,m-1,d).getDay()]+" "+String(d).padStart(2,"0")+"/"+String(m).padStart(2,"0")}
+function exemplo(){
+ const h=new Date();
+ return EX.tmax.map((_,i)=>{const x=new Date(h.getFullYear(),h.getMonth(),h.getDate()+i);
+  return{data:`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`,tmax:EX.tmax[i],ap:EX.ap[i],chuva:EX.chuva[i],prob:EX.prob[i],rajada:EX.rajada[i]}});
+}
+async function carregar(){
+ const m=MUN[$("mun").selectedIndex];
+ $("tit").textContent="Boletim de risco climático · "+m.nome;
+ let ok=true,raw;
+ try{
+  const j=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${m.lat}&longitude=${m.lon}&daily=temperature_2m_max,apparent_temperature_max,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max&forecast_days=7&timezone=America%2FSao_Paulo`).then(r=>r.json());
+  const d=j.daily;
+  raw=d.time.map((t,i)=>({data:t,tmax:d.temperature_2m_max[i],ap:d.apparent_temperature_max[i],chuva:d.precipitation_sum[i],prob:d.precipitation_probability_max[i],rajada:d.wind_gusts_10m_max[i]}));
+ }catch(e){ok=false;raw=exemplo()}
+ dias=raw.map(calc);
+ $("aviso").hidden=ok;
+ $("fonte").textContent=ok?"Dados da Open-Meteo, carregados em "+new Date().toLocaleString("pt-BR")+".":"Dados de exemplo (sem conexão com a Open-Meteo).";
+ render();
+}
+const f=(v,d=0)=>v==null||isNaN(v)?"–":(+v).toFixed(d);
+function render(){
+ const h=dias[0],mx=dias.reduce((a,b)=>b.n>a.n?b:a,dias[0]);
+ $("hojeN").textContent=NOMES[h.n];$("hojeN").className="nv V"+h.n;
+ const g=[h.gc&&"calor",h.gr&&"chuva",h.gv&&"vento",h.ga&&"alerta oficial"].filter(Boolean);
+ $("gat").textContent="Gatilho: "+(g.length?g.join(", "):"nenhum (indicadores abaixo dos limites)");
+ $("max").innerHTML=`Maior nível previsto na semana: <b class="V${mx.n}">${NOMES[mx.n]}</b> em ${rotulo(mx.data)}.`;
+ $("tb").innerHTML=dias.map(d=>`<tr><td>${rotulo(d.data)}</td><td>${f(d.tmax)}</td><td class="${d.gc?"g":""}">${f(d.ap)}</td><td class="${d.gr?"g":""}">${f(d.chuva)}</td><td>${f(d.prob)}</td><td class="${d.gv?"g":""}">${f(d.rajada)}</td><td class="${d.ga?"g":""}">${d.al.length?d.al.map(x=>esc(x.sev)).join(", "):"–"}</td><td class="nl V${d.n}">${NOMES[d.n]}</td></tr>`).join("");
+ $("lim").textContent=`Limites usados (proposta a validar com a equipe de saúde mental e a Defesa Civil): sensação ≥ ${LIMITES.calor.join(" / ")} °C; chuva ≥ ${LIMITES.chuva.join(" / ")} mm; rajada ≥ ${LIMITES.vento.join(" / ")} km/h, para amarelo / laranja / vermelho. Ajuste na variável LIMITES, no código.`;
+ $("niv").value=$("niv").dataset.touched?$("niv").value:h.n;
+ acoes();renderAlertas();
+}
+async function carregarAlertas(){
+ try{const r=await fetch("alertas.json?t="+Date.now());if(!r.ok)throw 0;ALERTAS=await r.json()}catch(e){ALERTAS=null}
+}
+function alertasDoDia(dia){
+ const l=(ALERTAS&&ALERTAS.municipios&&ALERTAS.municipios[$("mun").value])||[];
+ return l.filter(x=>(!x.inicio||x.inicio<=dia)&&(!x.fim||x.fim>=dia));
+}
+function renderAlertas(){
+ let st,lis;
+ if(!ALERTAS){st="Alertas oficiais ainda não configurados: o arquivo alertas.json não foi encontrado.";lis='<li class="mut">Sem dados de alertas oficiais.</li>'}
+ else if(!ALERTAS.atualizado){st="A automação ainda não rodou. Execute o workflow “Atualizar alertas” no GitHub.";lis='<li class="mut">Sem dados de alertas oficiais.</li>'}
+ else{
+  const h=(Date.now()-new Date(ALERTAS.atualizado))/36e5;
+  st="Fonte: "+(ALERTAS.fonte||"INMET")+", atualizado em "+new Date(ALERTAS.atualizado).toLocaleString("pt-BR")+(h>12?" (dados com mais de 12 h; verifique a automação)":"")+".";
+  const l=(ALERTAS.municipios&&ALERTAS.municipios[$("mun").value])||[];
+  lis=l.length?l.map(x=>`<li><b class="V${SEVC[x.sev]||0}">${esc(x.sev)}</b> · ${esc(x.titulo)}${x.inicio?` <span class="mut sm">(${esc(x.inicio)} a ${esc(x.fim||x.inicio)})</span>`:""}</li>`).join(""):'<li class="mut">Nenhum aviso oficial relevante para este município.</li>';
+ }
+ $("alStatus").textContent=st;$("alert").innerHTML=lis;
+}
+function montarFm(){
+ $("fm").innerHTML=FONTES_MAN.map(n=>`<label>${esc(n)}<select data-f="${esc(n)}"><option value="">–</option>${NOMES.map((x,i)=>`<option value="${i}">${x}</option>`).join("")}</select></label>`).join("");
+}
+function acoes(){
+ const n=+$("niv").value;
+ $("acT").textContent="Ações do nível "+NOMES[n];
+ $("acD").textContent=ACOES[n][0];
+ $("acL").innerHTML=ACOES[n][1].map(t=>`<li>${esc(t)}</li>`).join("");
+}
+function mostrarHist(){
+ $("hist").innerHTML=hist.length?hist.slice(0,30).map(e=>`<li><b class="V${e.n}">${NOMES[e.n]}</b> · ${esc(e.mun)} · ${new Date(e.t).toLocaleString("pt-BR")}<br><span class="mut sm">Sugestão automática: ${NOMES[e.s]}</span><br>${esc(e.j)}${e.f&&Object.keys(e.f).length?`<br><span class="mut sm">Fontes: ${Object.keys(e.f).map(k=>esc(k)+": "+NOMES[e.f[k]]).join("; ")}</span>`:""}</li>`).join(""):'<li class="mut">Nenhuma classificação registrada ainda.</li>';
+}
+$("mun").innerHTML=MUN.map(m=>`<option>${esc(m.nome)}</option>`).join("");
+$("mun").value="Rio de Janeiro";
+$("niv").innerHTML=NOMES.map((n,i)=>`<option value="${i}">${n}</option>`).join("");
+$("niv").addEventListener("change",()=>{$("niv").dataset.touched=1;acoes()});
+$("mun").addEventListener("change",()=>{delete $("niv").dataset.touched;carregar()});
+$("fontes").innerHTML=LINKS.map(l=>`<div><b>${esc(l.nome)}</b><span class="mut sm">${esc(l.desc)}</span><br>${/^https:\/\//.test(l.url)?`<a href="${esc(l.url)}" target="_blank" rel="noopener">Abrir fonte</a>`:'<span class="sm mut">Link a configurar (variável LINKS)</span>'}</div>`).join("");
+$("reg").addEventListener("click",()=>{
+ const j=$("jus").value.trim();
+ if(!j){$("jus").focus();return}
+ const fo={};document.querySelectorAll("#fm select").forEach(x=>{if(x.value!==""){fo[x.dataset.f]=+x.value;x.value=""}});
+ hist.unshift({t:new Date().toISOString(),mun:$("mun").value,n:+$("niv").value,s:dias[0].n,j,f:fo});
+ try{localStorage.setItem("yafa-boletim",JSON.stringify(hist))}catch(e){}
+ $("jus").value="";mostrarHist();
+});
+montarFm();mostrarHist();carregarAlertas().then(carregar);
 </script>
-</body></html>
+</body>
+</html>
