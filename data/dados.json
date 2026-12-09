@@ -1,54 +1,54 @@
 {
- "atualizado_em": "2026-12-08 17:57",
+ "atualizado_em": "2026-12-09 20:43",
  "fonte": "Open-Meteo",
  "dias": [
   {
-   "data": "2026-12-08",
-   "temp_max": 28.5,
-   "sensacao_max": 34.0,
-   "chuva_mm": 0.0,
-   "chuva_prob": 57,
-   "rajada_kmh": 31.0
-  },
-  {
    "data": "2026-12-09",
-   "temp_max": 26.4,
-   "sensacao_max": 31.5,
+   "temp_max": 27.0,
+   "sensacao_max": 32.3,
    "chuva_mm": 0.1,
-   "chuva_prob": 18,
-   "rajada_kmh": 47.9
+   "chuva_prob": 10,
+   "rajada_kmh": 47.5
   },
   {
    "data": "2026-12-10",
-   "temp_max": 30.3,
-   "sensacao_max": 37.8,
-   "chuva_mm": 1.6,
-   "chuva_prob": 35,
-   "rajada_kmh": 33.1
+   "temp_max": 31.4,
+   "sensacao_max": 39.5,
+   "chuva_mm": 0.4,
+   "chuva_prob": 59,
+   "rajada_kmh": 24.5
   },
   {
    "data": "2026-12-11",
-   "temp_max": 33.4,
-   "sensacao_max": 41.2,
+   "temp_max": 33.0,
+   "sensacao_max": 41.0,
    "chuva_mm": 0.3,
-   "chuva_prob": 61,
-   "rajada_kmh": 30.6
+   "chuva_prob": 74,
+   "rajada_kmh": 25.2
   },
   {
    "data": "2026-12-12",
-   "temp_max": 29.7,
-   "sensacao_max": 37.5,
-   "chuva_mm": 0.0,
-   "chuva_prob": 49,
-   "rajada_kmh": 31.7
+   "temp_max": 29.5,
+   "sensacao_max": 36.3,
+   "chuva_mm": 8.5,
+   "chuva_prob": 59,
+   "rajada_kmh": 32.4
   },
   {
    "data": "2026-12-13",
-   "temp_max": 28.3,
-   "sensacao_max": 34.9,
-   "chuva_mm": 0.3,
-   "chuva_prob": 35,
-   "rajada_kmh": 31.3
+   "temp_max": 27.3,
+   "sensacao_max": 34.0,
+   "chuva_mm": 0.0,
+   "chuva_prob": 59,
+   "rajada_kmh": 31.7
+  },
+  {
+   "data": "2026-12-14",
+   "temp_max": 29.0,
+   "sensacao_max": 35.4,
+   "chuva_mm": 0.0,
+   "chuva_prob": 20,
+   "rajada_kmh": 40.7
   }
  ]
 }
