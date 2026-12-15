@@ -350,5 +350,13 @@
   "chuva_mm": 0.4,
   "chuva_prob": 100,
   "rajada_kmh": 32.4
+ },
+ {
+  "data": "2026-12-15",
+  "temp_max": 34.4,
+  "sensacao_max": 43.6,
+  "chuva_mm": 0.9,
+  "chuva_prob": 43,
+  "rajada_kmh": 36.0
  }
 ]
