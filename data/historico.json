@@ -361,10 +361,10 @@
  },
  {
   "data": "2026-12-16",
-  "temp_max": 29.1,
-  "sensacao_max": 35.2,
-  "chuva_mm": 17.9,
-  "chuva_prob": 100,
-  "rajada_kmh": 39.2
+  "temp_max": 32.2,
+  "sensacao_max": 39.3,
+  "chuva_mm": 5.3,
+  "chuva_prob": 99,
+  "rajada_kmh": 36.0
  }
 ]
