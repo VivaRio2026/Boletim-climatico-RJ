@@ -494,5 +494,13 @@
   "chuva_mm": 0.0,
   "chuva_prob": 49,
   "rajada_kmh": 44.3
+ },
+ {
+  "data": "2027-01-02",
+  "temp_max": 30.5,
+  "sensacao_max": 36.4,
+  "chuva_mm": 0.0,
+  "chuva_prob": 92,
+  "rajada_kmh": 44.3
  }
 ]
